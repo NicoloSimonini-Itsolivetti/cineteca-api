@@ -1,8 +1,8 @@
-from django.urls import path
+from rest_framework.routers import SimpleRouter
 
-from .views import MovieList, MovieDetail
+from .views import MovieViewSet
 
-urlpatterns = [
-    path('movies/', MovieList.as_view(), name='movie-list'),
-    path('movies/<int:pk>/', MovieDetail.as_view(), name='movie-detail'),
-]
+router = SimpleRouter()
+router.register('movies', MovieViewSet, basename='movies')
+
+urlpatterns = router.urls
